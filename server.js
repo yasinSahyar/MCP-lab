@@ -1,6 +1,8 @@
 import express from "express";
 import dotenv from "dotenv";
 import OpenAI from "openai";
+import path from "path";
+import { fileURLToPath } from "url";
 
 dotenv.config();
 
@@ -8,14 +10,21 @@ const app = express();
 app.use(express.json());
 
 const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY, // Proxy key istemiyorsa kaldır
+  apiKey: process.env.OPENAI_API_KEY,
   baseURL: process.env.OPENAI_PROXY_URL,
 });
 
+// Static files
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+app.use(express.static(__dirname));
+
+// Root route
 app.get("/", (req, res) => {
-  res.send("MCP Lab Server is running!");
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
+// Chat endpoint
 app.post("/chat", async (req, res) => {
   try {
     const { message } = req.body;
@@ -25,7 +34,6 @@ app.post("/chat", async (req, res) => {
       input: message,
     });
 
-    // output_text yerine güvenli erişim
     const reply = response.output_text || response.output?.[0]?.content?.[0]?.text || "No reply";
 
     res.json({ reply });
@@ -37,7 +45,6 @@ app.post("/chat", async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
 });

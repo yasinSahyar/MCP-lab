@@ -2,9 +2,14 @@
 
 This project demonstrates how to use the OpenAI API through the Metropolia proxy.
 
+## Screenshot
+
+![Chat Screenshot](screenshot.png)
+
+
 ## Proxy Used
 
-OPENAI_PROXY_URL=https://media2.edu.metropolia.fi/openapi
+OPENAI_PROXY_URL=https://media2.edu.metropolia.fi/openapi/v1
 
 ## Technologies
 

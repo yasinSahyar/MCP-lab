@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MCP Lab Chat</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #chat { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: auto; margin-bottom: 10px; }
+    #chat div { margin-bottom: 10px; }
+    .user { color: blue; }
+    .ai { color: green; }
+  </style>
+</head>
+<body>
+  <h2>MCP Lab Chat</h2>
+  <div id="chat"></div>
+  <input type="text" id="message" placeholder="Type your message..." style="width:70%">
+  <button onclick="sendMessage()">Send</button>
+
+  <script>
+    async function sendMessage() {
+      const messageInput = document.getElementById('message');
+      const chatDiv = document.getElementById('chat');
+      const msg = messageInput.value.trim();
+      if (!msg) return;
+
+      // Kullanıcı mesajını ekle
+      const userDiv = document.createElement('div');
+      userDiv.textContent = "You: " + msg;
+      userDiv.className = "user";
+      chatDiv.appendChild(userDiv);
+
+      messageInput.value = '';
+      chatDiv.scrollTop = chatDiv.scrollHeight;
+
+      try {
+        const response = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+
+        const data = await response.json();
+        const aiDiv = document.createElement('div');
+        aiDiv.textContent = "AI: " + (data.reply || "No reply");
+        aiDiv.className = "ai";
+        chatDiv.appendChild(aiDiv);
+        chatDiv.scrollTop = chatDiv.scrollHeight;
+
+      } catch (err) {
+        const errorDiv = document.createElement('div');
+        errorDiv.textContent = "Error: " + err.message;
+        errorDiv.style.color = "red";
+        chatDiv.appendChild(errorDiv);
+      }
+    }
+  </script>
+</body>
+</html>
