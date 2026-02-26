@@ -4,7 +4,7 @@ This project demonstrates how to use the OpenAI API through the Metropolia proxy
 
 ## Screenshot
 
-![Chat Screenshot](screenshot.png)
+![Chat Screenshot](/Screenshot.png)
 
 
 ## Proxy Used
